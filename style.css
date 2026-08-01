@@ -1,0 +1,175 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap');
+
+:root{
+  --cream:#FFF6F0;
+  --blush:#FFE1E9;
+  --rose:#E63950;
+  --rose-dark:#C21F3B;
+  --cocoa:#5B3A2E;
+  --gold:#F4A300;
+  --ink:#3A2A26;
+  --shadow: 0 14px 30px -12px rgba(198,40,60,.35);
+}
+
+*{box-sizing:border-box;}
+
+html,body{
+  margin:0;
+  min-height:100vh;
+  direction:rtl;
+  font-family:'Vazirmatn','Fredoka',sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 15% 20%, var(--blush) 0, transparent 45%),
+    radial-gradient(circle at 85% 80%, #FFD1DC 0, transparent 40%),
+    var(--cream);
+  overflow-x:hidden;
+}
+
+.wrap{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:32px 18px 60px;
+  position:relative;
+  z-index:2;
+  text-align:center;
+}
+
+h1,h2,.display{
+  font-family:'Fredoka','Vazirmatn',sans-serif;
+  color:var(--rose-dark);
+  margin:0 0 6px;
+}
+
+h1{font-size:clamp(1.9rem,6vw,2.7rem); font-weight:700;}
+h2{font-size:clamp(1.5rem,5vw,2.1rem); font-weight:600;}
+
+.subtitle{
+  color:var(--cocoa);
+  opacity:.75;
+  margin:0 0 28px;
+  font-size:1.05rem;
+}
+
+.mascot{font-size:5.5rem; line-height:1; margin-bottom:6px; animation:bob 2.6s ease-in-out infinite;}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg);}50%{transform:translateY(-10px) rotate(3deg);}}
+
+.btn-row{
+  display:flex;
+  gap:18px;
+  justify-content:center;
+  flex-wrap:wrap;
+  position:relative;
+}
+
+.btn{
+  border:none;
+  cursor:pointer;
+  font-family:inherit;
+  font-size:1.05rem;
+  font-weight:600;
+  padding:16px 36px;
+  border-radius:999px;
+  transition:transform .18s ease, box-shadow .18s ease;
+  transform-origin:center;
+  display:inline-block;
+  text-decoration:none;
+}
+
+.btn-yes{
+  background:linear-gradient(135deg,var(--rose),var(--rose-dark));
+  color:#fff;
+  box-shadow:var(--shadow);
+}
+.btn-yes:hover{transform:translateY(-3px) scale(1.04);}
+
+.btn-no{
+  background:#fff;
+  color:var(--cocoa);
+  border:2px solid #f1c9d2;
+  position:relative;
+}
+
+.back-link{
+  margin-top:34px;
+  color:var(--rose-dark);
+  text-decoration:none;
+  font-weight:600;
+  font-size:.95rem;
+  opacity:.8;
+}
+.back-link:hover{opacity:1; text-decoration:underline;}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(150px,220px));
+  gap:16px;
+  max-width:520px;
+}
+@media (max-width:420px){
+  .grid{grid-template-columns:1fr; max-width:280px;}
+}
+
+.card{
+  background:#fff;
+  border-radius:20px;
+  padding:22px 14px;
+  box-shadow:0 10px 24px -14px rgba(91,58,46,.35);
+  text-decoration:none;
+  color:var(--ink);
+  transition:transform .18s ease, box-shadow .18s ease;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+}
+.card:hover{transform:translateY(-6px); box-shadow:0 16px 30px -14px rgba(198,40,60,.4);}
+.card .icon{font-size:2.1rem;}
+.card .title{font-family:'Fredoka',sans-serif; font-weight:600; font-size:1.05rem; color:var(--rose-dark);}
+.card .desc{font-size:.85rem; opacity:.7; line-height:1.4;}
+
+.list{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  width:100%;
+  max-width:440px;
+}
+.list-item{
+  background:#fff;
+  border-radius:16px;
+  padding:16px 18px;
+  box-shadow:0 8px 18px -12px rgba(91,58,46,.3);
+  display:flex;
+  align-items:center;
+  gap:14px;
+  text-align:right;
+}
+.list-item .icon{font-size:1.6rem;}
+.list-item .txt .title{font-weight:600; color:var(--rose-dark); font-family:'Fredoka',sans-serif;}
+.list-item .txt .desc{font-size:.85rem; opacity:.7;}
+
+.hearts-bg{
+  position:fixed; inset:0; z-index:1; pointer-events:none; overflow:hidden;
+}
+.heart{
+  position:absolute;
+  bottom:-40px;
+  color:var(--rose);
+  opacity:.35;
+  animation:float linear infinite;
+}
+@keyframes float{
+  to{ transform:translateY(-115vh) rotate(20deg); opacity:0; }
+}
+
+.success-box{
+  background:#fff;
+  border-radius:26px;
+  padding:34px 26px;
+  box-shadow:var(--shadow);
+  max-width:420px;
+}
